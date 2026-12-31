@@ -20,7 +20,7 @@
         <span class="case-badge">By Ani Partha</span>
       </div>
       <div class="top-links">
-        <a class="top-link" href="https://github.com" target="_blank" rel="noopener noreferrer" data-link="github">
+        <a class="top-link" href="https://github.com/a-partha/agent-ssl" target="_blank" rel="noopener noreferrer" data-link="github">
           <svg class="ext-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           <span>GitHub</span>
         </a>
@@ -33,7 +33,7 @@
 
     <div class="hero-header">
       <h1 class="hero-title">Fraud Detection When Labeled Data Is Scarce</h1>
-      <p class="hero-subtitle">Inspired by the arXiv paper <a class="inline-link" href="https://arxiv.org/pdf/2611.17323v1" target="_blank" rel="noopener noreferrer"><em>"AgentSSL: Can MLE Agents Leverage Unlabeled Data?"</em></a> by Lin et al.<br /> DOI: 10.48550/arXiv.2611.17323</p>
+      <p class="hero-subtitle">Inspired by the paper <a class="inline-link" href="https://arxiv.org/pdf/2611.17323v1" target="_blank" rel="noopener noreferrer"><em>"AgentSSL: Can MLE Agents Leverage Unlabeled Data?"</em></a> by Lin et al.<br>DOI: 10.48550/arXiv.2611.17323</p>
     </div>
 
     <div id="error-banner" class="error-banner" hidden></div>
@@ -139,7 +139,7 @@
       </div>
 
       <div id="panel-budget" class="tab-panel" role="tabpanel" hidden>
-        <p class="panel-caption">Overall, noisy validation feedback metric achieved the lowest selection regret (using zero held-out labels). To test how label budget affects program selection, Active vs. IID is also tracked across budgets from 5 to 100 labels as an ablation.</p>
+        <p class="panel-caption">Overall, noisy validation feedback metric achieved the lowest selection regret (using zero held-out labels). To test how label budget affects program selection, Active vs. IID selection is also tracked across budgets from 5 to 100 labels as an ablation.</p>
         <!-- <p class="panel-caption">IID takes a random slice; Smart Active Algorithms label the most disputed predictions.</p> -->
         <div class="control-card">
           <div class="ctl-header">
@@ -188,7 +188,7 @@
     <!-- 05. USE-CASE: DAILY TEAM IMPACT -->
     <section id="daily-team-impact" class="case-section">
       <h2 class="section-title">05. Use-Case: Daily Team Impact</h2>
-      <p class="section-caption">Comparing Recall and Precision for unseen data (held-out set) using the best selected model overall against the warm-start baseline under example review limits.</p>
+      <p class="section-caption">Comparing Recall and Precision for held-out set using the best selected model overall against the warm-start baseline under example review limits.</p>
 
       <div class="control-card">
         <div class="ctl-header">
@@ -208,11 +208,11 @@
       <div id="ops-kpis" class="kpi-grid kpi-grid--2 is-loading"></div>
       <div class="ops-grid">
         <div class="ops-col">
-          <h3 class="ops-title">Recall@k</h3>
+          <!-- <h3 class="ops-title">Recall@k</h3> -->
           <div id="chart-ops-recall" class="chart-box chart-box--paired is-loading"></div>
         </div>
         <div class="ops-col">
-          <h3 class="ops-title">Precision@k</h3>
+          <!-- <h3 class="ops-title">Precision@k</h3> -->
           <div id="chart-ops-precision" class="chart-box chart-box--paired is-loading"></div>
         </div>
       </div>
@@ -225,11 +225,11 @@
         <div class="cta-sub">Autonomous program search paired with disagreement-driven model selection delivers stronger fraud capture on a minimal labeling budget.</div>
       </div>
       <div class="cta-buttons">
-        <a class="cta-btn-primary" href="https://github.com" target="_blank" rel="noopener noreferrer" data-link="github">
+        <a class="cta-btn-primary" href="https://github.com/a-partha/agent-ssl" target="_blank" rel="noopener noreferrer" data-link="github">
           <svg class="ext-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           <span>View GitHub Repo</span>
         </a>
-        <a class="cta-btn-secondary" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" data-link="linkedin">
+        <a class="cta-btn-secondary" href="https://www.linkedin.com/in/ani-partha/" target="_blank" rel="noopener noreferrer" data-link="linkedin">
           <svg class="ext-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4C1.08 0 0 1.08 0 2.4v11.2C0 14.92 1.08 16 2.4 16h11.2c1.32 0 2.4-1.08 2.4-2.4V2.4C16 1.08 14.92 0 13.6 0zM4.85 13.6H2.45V6.05h2.4v7.55zM3.65 5.02a1.39 1.39 0 110-2.78 1.39 1.39 0 010 2.78zm9.95 8.58h-2.4V9.92c0-.88-.02-2.01-1.22-2.01-1.23 0-1.41.96-1.41 1.94v3.75H6.17V6.05h2.3v1.03h.03c.32-.61 1.1-1.25 2.27-1.25 2.43 0 2.88 1.6 2.88 3.68v4.09z"/></svg>
           <span>Connect on LinkedIn</span>
         </a>

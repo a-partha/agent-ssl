@@ -1,7 +1,7 @@
 (() => {
   // Replace with your live URLs before publishing.
-  const GITHUB_URL = "https://github.com";
-  const LINKEDIN_URL = "https://www.linkedin.com";
+  const GITHUB_URL = "https://github.com/a-partha/agent-ssl";
+  const LINKEDIN_URL = "https://www.linkedin.com/in/ani-partha/";
 
   const COLORS = {
     emerald: "#059669",
@@ -706,12 +706,12 @@
     const chartEl = $("chart-method-comparison");
     const warmStartEl = $("warm-start-display");
     if (warmStartEl) {
-      warmStartEl.innerHTML = `<strong>Warm-Start Baseline Average Precision:</strong> <span class="mono-num">${fmt4(meta.warm_start_score)}</span>`;
+      warmStartEl.innerHTML = `<b>Baseline Average Precision:</b> <span class="mono-num">${fmt4(meta.warm_start_score)}</span>`;
     }
 
     const oracleEl = $("best-oracle-display");
     if (oracleEl) {
-      oracleEl.innerHTML = `<strong>Best Oracle Score:</strong> <span class="mono-num">${fmt4(meta.best_oracle_score)}</span>`;
+      oracleEl.innerHTML = `<b>Best Oracle Score:</b> <span class="mono-num">${fmt4(meta.best_oracle_score)}</span>`;
     }
 
     const containerW = chartEl.getBoundingClientRect().width || 800;
@@ -947,9 +947,9 @@
         x: cur.warm.curve.recall_pct,
         y: cur.warm.curve.precision_pct,
         customdata: cur.warm.curve.thresholds,
-        name: `Warm-Start Baseline (${fmt4(cur.warm.score)})`,
+        name: `Baseline (${fmt4(cur.warm.score)})`,
         line: BASELINE_LINE,
-        hovertemplate: `<b>Warm-Start Baseline</b><br>${esc(cur.warm.label)}<br>Recall: %{x:.1f}%<br>Precision: %{y:.1f}%<br>Threshold: %{customdata:.4f}<extra></extra>`,
+        hovertemplate: `<b>Baseline</b><br>${esc(cur.warm.label)}<br>Recall: %{x:.1f}%<br>Precision: %{y:.1f}%<br>Threshold: %{customdata:.4f}<extra></extra>`,
       });
     }
 
@@ -1116,14 +1116,14 @@
 
     opsKpis.innerHTML =
       kpiCard({
-        label: `Recall@${state.capacityPct} (${fmtInt(curS.flagged_rows)} Alerts)`,
+        label: `Recall@${state.capacityPct}`,
         value: `${curS.fraud_recall_pct.toFixed(1)}%`,
-        sub: `<span class="mono-num">${diffR >= 0 ? "+" : ""}${diffR.toFixed(1)}</span> pp vs. warm-start (<span class="mono-num">${curB.fraud_recall_pct.toFixed(1)}%</span>)`,
+        sub: `<span class="mono-num">${diffR >= 0 ? "+" : ""}${diffR.toFixed(1)}</span> pp vs. baseline (<span class="mono-num">${curB.fraud_recall_pct.toFixed(1)}%</span>)`,
       }) +
       kpiCard({
-        label: `Precision@${state.capacityPct} (${fmtInt(curS.flagged_rows)} Alerts)`,
+        label: `Precision@${state.capacityPct})`,
         value: `${curS.true_fraud_pct.toFixed(1)}%`,
-        sub: `<span class="mono-num">${diffP >= 0 ? "+" : ""}${diffP.toFixed(1)}</span> pp vs. warm-start (<span class="mono-num">${curB.true_fraud_pct.toFixed(1)}%</span>)`,
+        sub: `<span class="mono-num">${diffP >= 0 ? "+" : ""}${diffP.toFixed(1)}</span> pp vs. baseline (<span class="mono-num">${curB.true_fraud_pct.toFixed(1)}%</span>)`,
       });
     clearLoading(opsKpis);
 
@@ -1187,7 +1187,7 @@
             x: di.warm_curve.map((r) => r.capacity_pct),
             y: di.warm_curve.map((r) => r[key]),
             customdata: di.warm_curve.map((r) => r.flagged_rows),
-            name: "Warm-Start Baseline",
+            name: "Baseline",
             line: BASELINE_LINE,
             marker: { size: 8, symbol: "circle", line: { color: COLORS.white, width: 1.3 } },
             hovertemplate: `<b>Capacity:</b> %{x} (%{customdata:,} alerts)<br><b>${tooltipMetric}:</b> %{y:.1f}%<extra></extra>`,
