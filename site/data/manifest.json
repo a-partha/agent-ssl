@@ -1,0 +1,14 @@
+{
+  "splits": [
+    {
+      "split": "pct_1",
+      "label": "1% labeled split",
+      "file": "pct_1.json"
+    },
+    {
+      "split": "pct_10",
+      "label": "10% labeled split",
+      "file": "pct_10.json"
+    }
+  ]
+}
