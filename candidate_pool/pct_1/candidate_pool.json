@@ -1,0 +1,497 @@
+[
+  {
+    "program_id": "AgentSL_N_warmstart_d0",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.38532077165119194,
+    "per_seed_scores": [
+      0.4426,
+      0.3532,
+      0.3602
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_warmstart_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_warmstart_d0.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc (Baseline)"
+  },
+  {
+    "program_id": "AgentSL_N_draft1_d1",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.38998479284693427,
+    "per_seed_scores": [
+      0.4058,
+      0.3587,
+      0.4054
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_draft1_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_draft1_d1.json",
+    "method_label": "XGBoost \u00b7 Ordinal Enc"
+  },
+  {
+    "program_id": "AgentSL_N_draft2_d1",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.386190834483987,
+    "per_seed_scores": [
+      0.4266,
+      0.3623,
+      0.3696
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_draft2_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_draft2_d1.json",
+    "method_label": "LightGBM \u00b7 Native Cat (balanced)"
+  },
+  {
+    "program_id": "AgentSL_N_draft3_d2",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.3415915767348092,
+    "per_seed_scores": [
+      0.351,
+      0.3271,
+      0.3466
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_draft3_d2.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_draft3_d2.json",
+    "method_label": "Random Forest \u00b7 Target Enc"
+  },
+  {
+    "program_id": "AgentSL_N_draft4_d0",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.3795216953574491,
+    "per_seed_scores": [
+      0.4101,
+      0.3539,
+      0.3745
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_draft4_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_draft4_d0.json",
+    "method_label": "LGBM + XGB \u00b7 Ordinal Enc"
+  },
+  {
+    "program_id": "AgentSL_N_improve2_d2",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.3814589975574579,
+    "per_seed_scores": [
+      0.4056,
+      0.3662,
+      0.3725
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_improve2_d2.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_improve2_d2.json",
+    "method_label": "LightGBM \u00b7 Native Cat (pos-wt)"
+  },
+  {
+    "program_id": "AgentSL_N_improve3_d2",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.3713593685984649,
+    "per_seed_scores": [
+      0.4057,
+      0.3381,
+      0.3702
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_improve3_d2.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_improve3_d2.json",
+    "method_label": "LightGBM \u00b7 Native Cat (unweighted)"
+  },
+  {
+    "program_id": "AgentSL_N_recover_draft4_d1",
+    "split": "pct_1",
+    "track": "AgentSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.3808620226830289,
+    "per_seed_scores": [
+      0.4153,
+      0.3681,
+      0.3591
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\programs\\AgentSL_N_recover_draft4_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_N\\meta\\AgentSL_N_recover_draft4_d1.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc (200 trees)"
+  },
+  {
+    "program_id": "AgentSL_U_warmstart_d0",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6961465285175482,
+    "per_seed_scores": [
+      0.7007,
+      0.6823,
+      0.7055
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_warmstart_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_warmstart_d0.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc (Baseline)"
+  },
+  {
+    "program_id": "AgentSL_U_draft1_d1",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6841555292322491,
+    "per_seed_scores": [
+      0.6874,
+      0.6752,
+      0.6899
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_draft1_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_draft1_d1.json",
+    "method_label": "XGBoost \u00b7 Label Enc"
+  },
+  {
+    "program_id": "AgentSL_U_draft2_d0",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.7498229799305838,
+    "per_seed_scores": [
+      0.7524,
+      0.748,
+      0.749
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_draft2_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_draft2_d0.json",
+    "method_label": "Random Forest \u00b7 Ordinal Enc"
+  },
+  {
+    "program_id": "AgentSL_U_draft3_d0",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.7635085673439809,
+    "per_seed_scores": [
+      0.7644,
+      0.7773,
+      0.7489
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_draft3_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_draft3_d0.json",
+    "method_label": "RF+XGB+LGBM+LogReg \u00b7 Ordinal Enc (unweighted)"
+  },
+  {
+    "program_id": "AgentSL_U_draft4_d0",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6890215342939303,
+    "per_seed_scores": [
+      0.7022,
+      0.6685,
+      0.6964
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_draft4_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_draft4_d0.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc (300 trees)"
+  },
+  {
+    "program_id": "AgentSL_U_draft5_d1",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6933242900546096,
+    "per_seed_scores": [
+      0.7003,
+      0.6896,
+      0.69
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_draft5_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_draft5_d1.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc (150 trees)"
+  },
+  {
+    "program_id": "AgentSL_U_improve2_d0",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.730402067744782,
+    "per_seed_scores": [
+      0.7251,
+      0.753,
+      0.7131
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_improve2_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_improve2_d0.json",
+    "method_label": "RF+XGB+LGBM+LogReg \u00b7 Ordinal Enc (pos-wt)"
+  },
+  {
+    "program_id": "AgentSL_U_recover_draft5_d0",
+    "split": "pct_1",
+    "track": "AgentSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6457416439550018,
+    "per_seed_scores": [
+      0.6696,
+      0.6186,
+      0.6491
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\programs\\AgentSL_U_recover_draft5_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSL_U\\meta\\AgentSL_U_recover_draft5_d0.json",
+    "method_label": "RF + LGBM \u00b7 Ordinal Enc"
+  },
+  {
+    "program_id": "AgentSSL_N_warmstart_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.38532077165119194,
+    "per_seed_scores": [
+      0.4426,
+      0.3532,
+      0.3602
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_warmstart_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_warmstart_d0.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc (Baseline)"
+  },
+  {
+    "program_id": "AgentSSL_N_draft3_d3",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.33086031504029206,
+    "per_seed_scores": [
+      0.3375,
+      0.3201,
+      0.335
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_draft3_d3.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_draft3_d3.json",
+    "method_label": "LGBM \u00b7 Ord \u00b7 PCA+CoTrain+IF+Pseudo (IF-L)"
+  },
+  {
+    "program_id": "AgentSSL_N_draft4_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.36791270202806964,
+    "per_seed_scores": [
+      0.3945,
+      0.3573,
+      0.3519
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_draft4_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_draft4_d0.json",
+    "method_label": "XGBoost \u00b7 Ordinal Enc + Pseudo-Label"
+  },
+  {
+    "program_id": "AgentSSL_N_draft5_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.37203151138220386,
+    "per_seed_scores": [
+      0.3959,
+      0.3637,
+      0.3564
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_draft5_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_draft5_d0.json",
+    "method_label": "LGBM \u00b7 Ord \u00b7 IF+Pseudo (8k UL)"
+  },
+  {
+    "program_id": "AgentSSL_N_improve2_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.36892170803793767,
+    "per_seed_scores": [
+      0.4229,
+      0.3405,
+      0.3434
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_improve2_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_improve2_d0.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc + Pseudo-Label"
+  },
+  {
+    "program_id": "AgentSSL_N_improve3_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.3887170727282592,
+    "per_seed_scores": [
+      0.4441,
+      0.3577,
+      0.3643
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_improve3_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_improve3_d0.json",
+    "method_label": "LightGBM \u00b7 Target Enc"
+  },
+  {
+    "program_id": "AgentSSL_N_improve4_d1",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.38970759096563107,
+    "per_seed_scores": [
+      0.4414,
+      0.3564,
+      0.3713
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_improve4_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_improve4_d1.json",
+    "method_label": "LightGBM \u00b7 Target Enc + Pseudo-Label (p>0.9)"
+  },
+  {
+    "program_id": "AgentSSL_N_improve5_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_N",
+    "feedback_metric": "noisy_validation_pr_auc",
+    "proxy_score": 0.3954084269363613,
+    "per_seed_scores": [
+      0.4276,
+      0.3683,
+      0.3904
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_improve5_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\meta\\AgentSSL_N_improve5_d0.json",
+    "method_label": "LightGBM \u00b7 Target Enc + Pseudo-Label (p95)"
+  },
+  {
+    "program_id": "AgentSSL_U_warmstart_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6961465285175482,
+    "per_seed_scores": [
+      0.7007,
+      0.6823,
+      0.7055
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_warmstart_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_warmstart_d0.json",
+    "method_label": "LightGBM \u00b7 Ordinal Enc (Baseline)"
+  },
+  {
+    "program_id": "AgentSSL_U_draft1_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.7249345808158894,
+    "per_seed_scores": [
+      0.7376,
+      0.7084,
+      0.7288
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_draft1_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_draft1_d0.json",
+    "method_label": "LGBM \u00b7 Ord \u00b7 PCA+IF+Pseudo (min-max IF)"
+  },
+  {
+    "program_id": "AgentSSL_U_draft2_d1",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6798184227470768,
+    "per_seed_scores": [
+      0.7008,
+      0.6592,
+      0.6795
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_draft2_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_draft2_d1.json",
+    "method_label": "LGBM \u00b7 Ord \u00b7 PCA+CoTrain+IF+Pseudo (IF-UL)"
+  },
+  {
+    "program_id": "AgentSSL_U_draft4_d3",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.7079087323350008,
+    "per_seed_scores": [
+      0.7092,
+      0.7302,
+      0.6843
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_draft4_d3.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_draft4_d3.json",
+    "method_label": "LGBM \u00b7 Ord \u00b7 IF+Pseudo (full UL)"
+  },
+  {
+    "program_id": "AgentSSL_U_draft5_d1",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.6370585235254186,
+    "per_seed_scores": [
+      0.6113,
+      0.6237,
+      0.6761
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_draft5_d1.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_draft5_d1.json",
+    "method_label": "LGBM \u00b7 Ord \u00b7 PCA+IF+Pseudo"
+  },
+  {
+    "program_id": "AgentSSL_U_improve1_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.7374718408808786,
+    "per_seed_scores": [
+      0.758,
+      0.7148,
+      0.7396
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_improve1_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_improve1_d0.json",
+    "method_label": "LGBM \u00b7 Ord \u00b7 PCA+IF+Pseudo (p20/p80 IF)"
+  },
+  {
+    "program_id": "AgentSSL_U_improve3_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.7553812772827534,
+    "per_seed_scores": [
+      0.7734,
+      0.7308,
+      0.762
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_improve3_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_improve3_d0.json",
+    "method_label": "LGBM \u00b7 Ord+Lbl \u00b7 PCA+IF+Pseudo (p75/p25)"
+  },
+  {
+    "program_id": "AgentSSL_U_improve4_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.711488001159494,
+    "per_seed_scores": [
+      0.7184,
+      0.696,
+      0.7201
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_improve4_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_improve4_d0.json",
+    "method_label": "LGBM \u00b7 Ord+Lbl \u00b7 PCA+IF+Pseudo (p75/p25, ratios)"
+  },
+  {
+    "program_id": "AgentSSL_U_improve5_d0",
+    "split": "pct_1",
+    "track": "AgentSSL_U",
+    "feedback_metric": "unsupervised_metric",
+    "proxy_score": 0.7463706177703365,
+    "per_seed_scores": [
+      0.7643,
+      0.7396,
+      0.7352
+    ],
+    "code_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\programs\\AgentSSL_U_improve5_d0.py",
+    "meta_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_U\\meta\\AgentSSL_U_improve5_d0.json",
+    "method_label": "LGBM \u00b7 Ord+Lbl \u00b7 PCA+IF+Pseudo (IF-tuned)"
+  }
+]

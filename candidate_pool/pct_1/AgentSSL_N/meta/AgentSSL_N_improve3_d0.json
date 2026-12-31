@@ -1,0 +1,29 @@
+{
+  "program_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_1\\AgentSSL_N\\programs\\AgentSSL_N_improve3_d0.py",
+  "split": "pct_1",
+  "track": "AgentSSL_N",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "feedback_metric": "noisy_validation_pr_auc",
+  "proxy_score": 0.3887170727282592,
+  "per_seed": [
+    {
+      "seed": 0,
+      "feedback_metric": "noisy_validation_pr_auc",
+      "proxy_score": 0.44411910614256966
+    },
+    {
+      "seed": 1,
+      "feedback_metric": "noisy_validation_pr_auc",
+      "proxy_score": 0.35773393095851747
+    },
+    {
+      "seed": 2,
+      "feedback_metric": "noisy_validation_pr_auc",
+      "proxy_score": 0.3642981810836906
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "total_rows": 590540,
+  "total_fraud": 20663,
+  "total_fraud_pct": 3.499,
+  "historical_pool_rows": 472432,
+  "historical_pool_fraud": 16599,
+  "historical_pool_fraud_pct": 3.5135,
+  "pool_max_dt": 12192842,
+  "held_out_min_dt": 12192900,
+  "held_out_rows": 118108,
+  "held_out_fraud": 4064,
+  "held_out_fraud_pct": 3.4409,
+  "target_metric": "PR-AUC",
+  "ablations": {
+    "pct_1": {
+      "seed_0": {
+        "labeled_set_rows": 4724,
+        "labeled_set_fraud": 166,
+        "labeled_set_fraud_pct": 3.514,
+        "unlabeled_set_rows": 467708,
+        "unlabeled_set_fraud": 16433,
+        "unlabeled_set_fraud_pct": 3.5135
+      },
+      "seed_1": {
+        "labeled_set_rows": 4724,
+        "labeled_set_fraud": 166,
+        "labeled_set_fraud_pct": 3.514,
+        "unlabeled_set_rows": 467708,
+        "unlabeled_set_fraud": 16433,
+        "unlabeled_set_fraud_pct": 3.5135
+      },
+      "seed_2": {
+        "labeled_set_rows": 4724,
+        "labeled_set_fraud": 166,
+        "labeled_set_fraud_pct": 3.514,
+        "unlabeled_set_rows": 467708,
+        "unlabeled_set_fraud": 16433,
+        "unlabeled_set_fraud_pct": 3.5135
+      }
+    },
+    "pct_10": {
+      "seed_0": {
+        "labeled_set_rows": 47243,
+        "labeled_set_fraud": 1660,
+        "labeled_set_fraud_pct": 3.5137,
+        "unlabeled_set_rows": 425189,
+        "unlabeled_set_fraud": 14939,
+        "unlabeled_set_fraud_pct": 3.5135
+      },
+      "seed_1": {
+        "labeled_set_rows": 47243,
+        "labeled_set_fraud": 1660,
+        "labeled_set_fraud_pct": 3.5137,
+        "unlabeled_set_rows": 425189,
+        "unlabeled_set_fraud": 14939,
+        "unlabeled_set_fraud_pct": 3.5135
+      },
+      "seed_2": {
+        "labeled_set_rows": 47243,
+        "labeled_set_fraud": 1660,
+        "labeled_set_fraud_pct": 3.5137,
+        "unlabeled_set_rows": 425189,
+        "unlabeled_set_fraud": 14939,
+        "unlabeled_set_fraud_pct": 3.5135
+      }
+    }
+  }
+}

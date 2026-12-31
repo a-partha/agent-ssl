@@ -1,0 +1,29 @@
+{
+  "program_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_10\\AgentSL_N\\programs\\AgentSL_N_recover_draft4_d1.py",
+  "split": "pct_10",
+  "track": "AgentSL_N",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "feedback_metric": "noisy_validation_pr_auc",
+  "proxy_score": 0.46790302611608975,
+  "per_seed": [
+    {
+      "seed": 0,
+      "feedback_metric": "noisy_validation_pr_auc",
+      "proxy_score": 0.46811123800435617
+    },
+    {
+      "seed": 1,
+      "feedback_metric": "noisy_validation_pr_auc",
+      "proxy_score": 0.44361874726212597
+    },
+    {
+      "seed": 2,
+      "feedback_metric": "noisy_validation_pr_auc",
+      "proxy_score": 0.4919790930817871
+    }
+  ]
+}

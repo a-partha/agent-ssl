@@ -1,0 +1,29 @@
+{
+  "program_path": "C:\\Users\\aniru\\Desktop\\Aniruddha\\Cursor Stuff\\agent-ssl\\candidate_pool\\pct_10\\AgentSL_U\\programs\\AgentSL_U_draft1_d2.py",
+  "split": "pct_10",
+  "track": "AgentSL_U",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "feedback_metric": "unsupervised_metric",
+  "proxy_score": 0.6893998342899227,
+  "per_seed": [
+    {
+      "seed": 0,
+      "feedback_metric": "unsupervised_metric",
+      "proxy_score": 0.6888484260736734
+    },
+    {
+      "seed": 1,
+      "feedback_metric": "unsupervised_metric",
+      "proxy_score": 0.6806788040860057
+    },
+    {
+      "seed": 2,
+      "feedback_metric": "unsupervised_metric",
+      "proxy_score": 0.6986722727100888
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fraud Detection · AgentSSL Case Study</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F172A'/%3E%3Cpath d='M16 6.5L8.5 9.8v5.4c0 4.9 3.2 9.4 7.5 10.8 4.3-1.4 7.5-5.9 7.5-10.8V9.8L16 6.5z' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M12.7 16.2l2.2 2.2 4.5-4.6' fill='none' stroke='%23FFFFFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="top-utility-bar">
+      <div class="top-brand">
+        <span>Agentic ML</span>
+        <span class="case-badge">By Ani Partha</span>
+      </div>
+      <div class="top-links">
+        <a class="top-link" href="https://github.com" target="_blank" rel="noopener noreferrer" data-link="github">
+          <svg class="ext-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="top-link" href="https://www.linkedin.com/in/ani-partha/" target="_blank" rel="noopener noreferrer" data-link="linkedin">
+          <svg class="ext-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4C1.08 0 0 1.08 0 2.4v11.2C0 14.92 1.08 16 2.4 16h11.2c1.32 0 2.4-1.08 2.4-2.4V2.4C16 1.08 14.92 0 13.6 0zM4.85 13.6H2.45V6.05h2.4v7.55zM3.65 5.02a1.39 1.39 0 110-2.78 1.39 1.39 0 010 2.78zm9.95 8.58h-2.4V9.92c0-.88-.02-2.01-1.22-2.01-1.23 0-1.41.96-1.41 1.94v3.75H6.17V6.05h2.3v1.03h.03c.32-.61 1.1-1.25 2.27-1.25 2.43 0 2.88 1.6 2.88 3.68v4.09z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="hero-header">
+      <h1 class="hero-title">Fraud Detection When Labeled Data Is Scarce</h1>
+      <p class="hero-subtitle">Inspired by the arXiv paper <a class="inline-link" href="https://arxiv.org/pdf/2611.17323v1" target="_blank" rel="noopener noreferrer"><em>"AgentSSL: Can MLE Agents Leverage Unlabeled Data?"</em></a> by Lin et al.<br /> DOI: 10.48550/arXiv.2611.17323</p>
+    </div>
+
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <div id="hero-kpis" class="kpi-grid kpi-grid--3 is-loading" aria-busy="true"></div>
+
+    <div class="control-card control-card--row">
+      <div class="ctl-header">
+        <div class="ctl-title">Select labeling budget for historical data</div>
+        <div class="ctl-hint">Ground-truth %</div>
+      </div>
+      <div id="split-control" class="segmented is-loading" role="group" aria-label="Labeling budget"></div>
+    </div>
+
+    <div id="nav-sentinel" class="nav-sentinel" aria-hidden="true"></div>
+    <nav id="section-nav" class="nav-flow" aria-label="Case study sections">
+      <a class="nav-flow-link" href="#data-setup" data-section="data-setup"><span class="nav-flow-num">01</span> Data Setup</a>
+      <span class="flow-svg-arrow" aria-hidden="true"><svg class="flow-arrow-svg" viewBox="0 0 48 18" fill="none"><line x1="2" y1="9" x2="43" y2="9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><path d="M36 3.5L43 9L36 14.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="nav-flow-link" href="#program-search" data-section="program-search"><span class="nav-flow-num">02</span> Program Search</a>
+      <span class="flow-svg-arrow" aria-hidden="true"><svg class="flow-arrow-svg" viewBox="0 0 48 18" fill="none"><line x1="2" y1="9" x2="43" y2="9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><path d="M36 3.5L43 9L36 14.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="nav-flow-link" href="#program-selection" data-section="program-selection"><span class="nav-flow-num">03</span> Program Selection</a>
+      <span class="flow-svg-arrow" aria-hidden="true"><svg class="flow-arrow-svg" viewBox="0 0 48 18" fill="none"><line x1="2" y1="9" x2="43" y2="9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><path d="M36 3.5L43 9L36 14.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="nav-flow-link" href="#results" data-section="results"><span class="nav-flow-num">04</span> Results</a>
+      <span class="flow-svg-arrow" aria-hidden="true"><svg class="flow-arrow-svg" viewBox="0 0 48 18" fill="none"><line x1="2" y1="9" x2="43" y2="9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><path d="M36 3.5L43 9L36 14.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <a class="nav-flow-link" href="#daily-team-impact" data-section="daily-team-impact"><span class="nav-flow-num">05</span> Use-Case</a>
+    </nav>
+
+    <!-- 01. DATA SETUP -->
+    <section id="data-setup" class="case-section">
+      <h2 class="section-title">01. Data Setup</h2>
+      <p id="data-setup-caption" class="section-caption"></p>
+      <div id="sankey-mount" class="sankey-wrap is-loading"></div>
+      <p class="data-attribution">Data provided by e-commerce payment solutions company <a class="inline-link" href="https://www.vesta.io/" target="_blank" rel="noopener noreferrer">Vesta Corporation</a> in partnership with <a class="inline-link" href="https://cis.ieee.org/" target="_blank" rel="noopener noreferrer">IEEE Computational Intelligence Society</a> on <a class="inline-link" href="https://www.kaggle.com/competitions/ieee-fraud-detection/data" target="_blank" rel="noopener noreferrer">Kaggle</a>.</p>
+    </section>
+
+    <!-- 02. PROGRAM SEARCH -->
+    <section id="program-search" class="case-section">
+      <h2 class="section-title">02. Program Search</h2>
+      <p id="program-search-caption" class="section-caption"></p>
+      <div class="flow-wrap">
+        <div class="flow-node"><div class="flow-step">Operation 01</div><div class="flow-name">Draft</div><div class="flow-desc">Writes a new end-to-end Python program from scratch.</div></div>
+        <span class="flow-svg-arrow" aria-hidden="true"><svg class="flow-arrow-svg" viewBox="0 0 48 18" fill="none"><line x1="2" y1="9" x2="43" y2="9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><path d="M36 3.5L43 9L36 14.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="flow-node"><div class="flow-step">Operation 02</div><div class="flow-name">Debug</div><div class="flow-desc">Fixes code errors without changing the core idea.</div></div>
+        <span class="flow-svg-arrow" aria-hidden="true"><svg class="flow-arrow-svg" viewBox="0 0 48 18" fill="none"><line x1="2" y1="9" x2="43" y2="9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><path d="M36 3.5L43 9L36 14.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="flow-node"><div class="flow-step">Operation 03</div><div class="flow-name">Improve</div><div class="flow-desc">Refines the highest-scoring working script.</div></div>
+        <span class="flow-svg-arrow" aria-hidden="true"><svg class="flow-arrow-svg" viewBox="0 0 48 18" fill="none"><line x1="2" y1="9" x2="43" y2="9" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/><path d="M36 3.5L43 9L36 14.5" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="flow-node"><div class="flow-step">Operation 04</div><div class="flow-name">Analyze</div><div class="flow-desc">Reviews logs and scores to guide the next iteration.</div></div>
+      </div>
+
+      <div class="split-2-asymmetric">
+        <div id="guide-stack" class="guide-stack is-loading"></div>
+        <div id="chart-search" class="chart-box chart-box--paired is-loading"></div>
+      </div>
+    </section>
+
+    <!-- 03. PROGRAM SELECTION -->
+    <section id="program-selection" class="case-section">
+      <h2 class="section-title">03. Program Selection</h2>
+      <p id="selection-caption" class="section-caption"></p>
+      <div class="guide-grid">
+        <div class="guide-item">
+          <div class="guide-title">1. Feedback Metric Selection</div>
+          <div class="guide-desc">Picks the highest proxy score recorded during Program Search.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-title">2. Unsupervised Selection</div>
+          <div class="guide-desc">Computes a label-free cluster score on held-out predictions.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-title">3. IID (Independent and Identically Distributed)</div>
+          <div class="guide-desc">Evaluates programs on a random stratified slice of held-out labels.</div>
+        </div>
+        <div class="guide-item">
+          <div class="guide-title">4. Smart Active Algorithms</div>
+          <div class="guide-desc">Spends the label budget on the most disputed transactions ranked via scale-invariant vote entropy.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. RESULTS -->
+    <section id="results" class="case-section">
+      <h2 class="section-title">04. Results</h2>
+      <div class="caption-stack">
+        <p class="section-caption">
+          To measure the performance of the candidate pool models, Oracle scores (average precision) are calculated for held-out set predictions from each model.
+        </p>
+        <p id="warm-start-display" class="section-caption"></p>
+        <p id="best-oracle-display" class="section-caption"></p>
+      </div>
+      <div class="formula-strip">
+        <code class="formula-code">Selection Regret = Best Oracle Score - Selected Program Score</code>
+        <span class="formula-note">(A score of 0 --&gt; best possible model selected)</span>
+      </div>
+
+      <h3 class="subheading">Selection Method Comparison <i>(25-Label Budget)</i></h3>
+      <div id="chart-method-comparison" class="chart-box chart-box--full is-loading"></div>
+      <div id="key-finding-callout" class="callout-slot"></div>
+
+      <h3 class="subheading">Interactive Explorers</h3>
+      <div class="tabs" role="tablist" aria-label="Interactive explorers">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-pr" data-tab="pr">Precision-Recall Curve</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-budget" data-tab="budget">Budget Scaling</button>
+      </div>
+
+      <div id="panel-budget" class="tab-panel" role="tabpanel" hidden>
+        <p class="panel-caption">Overall, noisy validation feedback metric achieved the lowest selection regret (using zero held-out labels). To test how label budget affects program selection, Active vs. IID is also tracked across budgets from 5 to 100 labels as an ablation.</p>
+        <!-- <p class="panel-caption">IID takes a random slice; Smart Active Algorithms label the most disputed predictions.</p> -->
+        <div class="control-card">
+          <div class="ctl-header">
+            <label for="budget-slider" class="ctl-title">Test Label Budget (IID / Active Selection)</label>
+          </div>
+          <div class="slider-wrap">
+            <input id="budget-slider" class="range-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Test Label Budget (IID / Active Selection)" />
+            <div class="slider-meta">
+              <span id="budget-min" class="mono-num"></span>
+              <span id="budget-val" class="slider-badge mono-num"></span>
+              <span id="budget-max" class="mono-num"></span>
+            </div>
+          </div>
+        </div>
+        <div id="budget-kpis" class="kpi-grid kpi-grid--2 is-loading"></div>
+        <div id="chart-budget-scaling" class="chart-box chart-box--full is-loading"></div>
+        <div id="budget-callout" class="callout-slot"></div>
+      </div>
+
+      <div id="panel-pr" class="tab-panel" role="tabpanel">
+        <p class="panel-caption">Observing precision at different recall values and label thresholds on the held-out set.</p>
+        <div class="control-card">
+          <div class="ctl-header">
+            <div class="ctl-title">Track Winner</div>
+          </div>
+          <div id="track-radios" class="radio-grid" role="radiogroup" aria-label="Track Winner"></div>
+        </div>
+        <div id="chart-pr-curve" class="chart-box chart-box--full is-loading"></div>
+      </div>
+
+      <div class="corr-divider">
+        <h3 class="subheading subheading--corr">Feedback Guide Reliability (Proxy vs. Oracle)</h3>
+        <div class="corr-grid">
+          <div class="corr-col corr-left">
+            <h3 id="title-corr-noisy" class="corr-title"></h3>
+            <div id="chart-corr-noisy" class="chart-box chart-box--paired is-loading"></div>
+          </div>
+          <div class="corr-col corr-right">
+            <h3 id="title-corr-unsup" class="corr-title"></h3>
+            <div id="chart-corr-unsup" class="chart-box chart-box--paired is-loading"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. USE-CASE: DAILY TEAM IMPACT -->
+    <section id="daily-team-impact" class="case-section">
+      <h2 class="section-title">05. Use-Case: Daily Team Impact</h2>
+      <p class="section-caption">Comparing Recall and Precision for unseen data (held-out set) using the best selected model overall against the warm-start baseline under example review limits.</p>
+
+      <div class="control-card">
+        <div class="ctl-header">
+          <label for="capacity-slider" class="ctl-title">Fraud Review Capacity for High-Risk Transactions</label>
+        </div>
+        <div class="slider-wrap">
+          <input id="capacity-slider" class="range-slider" type="range" min="1" max="10" step="1" value="3" aria-label="High-Risk Transaction Fraud Review Capacity" />
+          <div class="slider-meta">
+            <span class="mono-num">Top 1%</span>
+            <span id="capacity-val" class="slider-badge mono-num">3%</span>
+            <span class="mono-num">Top 10%</span>
+          </div>
+        </div>
+        <div id="capacity-note" class="ctl-hint"></div>
+      </div>
+
+      <div id="ops-kpis" class="kpi-grid kpi-grid--2 is-loading"></div>
+      <div class="ops-grid">
+        <div class="ops-col">
+          <h3 class="ops-title">Recall@k</h3>
+          <div id="chart-ops-recall" class="chart-box chart-box--paired is-loading"></div>
+        </div>
+        <div class="ops-col">
+          <h3 class="ops-title">Precision@k</h3>
+          <div id="chart-ops-precision" class="chart-box chart-box--paired is-loading"></div>
+        </div>
+      </div>
+      <div id="ops-callout" class="callout-slot"></div>
+    </section>
+
+    <footer class="cta-footer">
+      <div class="cta-copy">
+        <h3 class="cta-heading">Cut ML Iteration Time and Data-Labeling Spend in Production</h3>
+        <div class="cta-sub">Autonomous program search paired with disagreement-driven model selection delivers stronger fraud capture on a minimal labeling budget.</div>
+      </div>
+      <div class="cta-buttons">
+        <a class="cta-btn-primary" href="https://github.com" target="_blank" rel="noopener noreferrer" data-link="github">
+          <svg class="ext-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>View GitHub Repo</span>
+        </a>
+        <a class="cta-btn-secondary" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" data-link="linkedin">
+          <svg class="ext-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.6 0H2.4C1.08 0 0 1.08 0 2.4v11.2C0 14.92 1.08 16 2.4 16h11.2c1.32 0 2.4-1.08 2.4-2.4V2.4C16 1.08 14.92 0 13.6 0zM4.85 13.6H2.45V6.05h2.4v7.55zM3.65 5.02a1.39 1.39 0 110-2.78 1.39 1.39 0 010 2.78zm9.95 8.58h-2.4V9.92c0-.88-.02-2.01-1.22-2.01-1.23 0-1.41.96-1.41 1.94v3.75H6.17V6.05h2.3v1.03h.03c.32-.61 1.1-1.25 2.27-1.25 2.43 0 2.88 1.6 2.88 3.68v4.09z"/></svg>
+          <span>Connect on LinkedIn</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="sankey-tooltip" class="sk-tooltip" role="tooltip" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "split": "pct_10",
+  "held_out_size": 118108,
+  "total_candidates_scored": 34,
+  "measure_1_warm_start_gap": {
+    "by_track": {
+      "AgentSL_N": {
+        "warm_start_score": 0.440392,
+        "best_program": "AgentSL_N_draft1_d0",
+        "best_oracle_score": 0.463316,
+        "gain_over_warm_start": 0.022924,
+        "gain_pct": 5.21
+      },
+      "AgentSL_U": {
+        "warm_start_score": 0.440392,
+        "best_program": "AgentSL_U_draft1_d2",
+        "best_oracle_score": 0.471487,
+        "gain_over_warm_start": 0.031094,
+        "gain_pct": 7.06
+      },
+      "AgentSSL_N": {
+        "warm_start_score": 0.440392,
+        "best_program": "AgentSSL_N_improve4_d0",
+        "best_oracle_score": 0.441356,
+        "gain_over_warm_start": 0.000964,
+        "gain_pct": 0.22
+      },
+      "AgentSSL_U": {
+        "warm_start_score": 0.440392,
+        "best_program": "AgentSSL_U_warmstart_d0",
+        "best_oracle_score": 0.440392,
+        "gain_over_warm_start": 0.0,
+        "gain_pct": 0.0
+      }
+    },
+    "overall": {
+      "warm_start_score": 0.440392,
+      "best_program": "AgentSL_U_draft1_d2",
+      "best_track": "AgentSL_U",
+      "best_oracle_score": 0.471487,
+      "gain_over_warm_start": 0.031094,
+      "gain_pct": 7.06
+    }
+  },
+  "measure_1b_warm_start_vs_selected": {
+    "by_track": {
+      "AgentSL_N": {
+        "winning_selector": "Active",
+        "selected_program": "AgentSL_N_draft3_d3",
+        "warm_start_score": 0.440392,
+        "selected_score": 0.462033,
+        "regret": 0.001283,
+        "gain_over_warm_start": 0.021641,
+        "gain_pct": 4.91
+      },
+      "AgentSL_U": {
+        "winning_selector": "Active",
+        "selected_program": "AgentSL_U_draft1_d2",
+        "warm_start_score": 0.440392,
+        "selected_score": 0.471487,
+        "regret": 0.0,
+        "gain_over_warm_start": 0.031095,
+        "gain_pct": 7.06
+      },
+      "AgentSSL_N": {
+        "winning_selector": "Active",
+        "selected_program": "AgentSSL_N_improve4_d0",
+        "warm_start_score": 0.440392,
+        "selected_score": 0.441356,
+        "regret": -0.0,
+        "gain_over_warm_start": 0.000964,
+        "gain_pct": 0.22
+      },
+      "AgentSSL_U": {
+        "winning_selector": "Active",
+        "selected_program": "AgentSSL_U_warmstart_d0",
+        "warm_start_score": 0.440392,
+        "selected_score": 0.440392,
+        "regret": -0.0,
+        "gain_over_warm_start": 0.0,
+        "gain_pct": 0.0
+      }
+    },
+    "overall": {
+      "winning_selector": "IID",
+      "selected_program": "AgentSL_U_draft1_d2",
+      "selected_track": "AgentSL_U",
+      "warm_start_score": 0.440392,
+      "selected_score": 0.471487,
+      "regret": 0.0,
+      "gain_over_warm_start": 0.031095,
+      "gain_pct": 7.06
+    }
+  },
+  "measure_2_budget_scaling": {
+    "num_seeds": 10,
+    "contested_rows": 18023,
+    "budgets_evaluated": [
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "iid_mean_sd_across_budgets": 0.060592,
+    "active_mean_sd_across_budgets": 0.053336,
+    "rows": [
+      {
+        "budget": 5,
+        "iid_mean_regret": 0.059478,
+        "iid_sd_regret": 0.049947,
+        "iid_avg_fraud": 1.0,
+        "active_mean_regret": 0.060587,
+        "active_sd_regret": 0.070953,
+        "active_avg_fraud": 0.7,
+        "winner": "IID"
+      },
+      {
+        "budget": 10,
+        "iid_mean_regret": 0.051464,
+        "iid_sd_regret": 0.077764,
+        "iid_avg_fraud": 1.0,
+        "active_mean_regret": 0.045829,
+        "active_sd_regret": 0.069109,
+        "active_avg_fraud": 1.3,
+        "winner": "Active"
+      },
+      {
+        "budget": 25,
+        "iid_mean_regret": 0.041583,
+        "iid_sd_regret": 0.079146,
+        "iid_avg_fraud": 1.0,
+        "active_mean_regret": 0.079391,
+        "active_sd_regret": 0.089245,
+        "active_avg_fraud": 2.9,
+        "winner": "IID"
+      },
+      {
+        "budget": 50,
+        "iid_mean_regret": 0.059438,
+        "iid_sd_regret": 0.078367,
+        "iid_avg_fraud": 2.0,
+        "active_mean_regret": 0.01669,
+        "active_sd_regret": 0.029122,
+        "active_avg_fraud": 7.6,
+        "winner": "Active"
+      },
+      {
+        "budget": 100,
+        "iid_mean_regret": 0.01832,
+        "iid_sd_regret": 0.017735,
+        "iid_avg_fraud": 3.0,
+        "active_mean_regret": 0.009285,
+        "active_sd_regret": 0.008251,
+        "active_avg_fraud": 14.7,
+        "winner": "Active"
+      }
+    ]
+  },
+  "measure_3_feedback_correlation": {
+    "noisy_validation_all": {
+      "label": "Noisy validation (all)",
+      "pearson_r": 0.979,
+      "guide_quality": "Reliable guide"
+    },
+    "unsupervised_metrics_all": {
+      "label": "Unsupervised (all)",
+      "pearson_r": -0.7501,
+      "guide_quality": "Misleading guide"
+    },
+    "AgentSL_N": {
+      "label": "AgentSL_N",
+      "pearson_r": 0.9035,
+      "guide_quality": "Reliable guide"
+    },
+    "AgentSL_U": {
+      "label": "AgentSL_U",
+      "pearson_r": -0.6136,
+      "guide_quality": "Misleading guide"
+    },
+    "AgentSSL_N": {
+      "label": "AgentSSL_N",
+      "pearson_r": 0.9938,
+      "guide_quality": "Reliable guide"
+    },
+    "AgentSSL_U": {
+      "label": "AgentSSL_U",
+      "pearson_r": -0.4113,
+      "guide_quality": "Misleading guide"
+    }
+  },
+  "saved_plots": [
+    "results\\performance_analysis\\pct_10\\budget_scaling.png",
+    "results\\performance_analysis\\pct_10\\feedback_correlation.png",
+    "results\\performance_analysis\\pct_10\\pr_curve_interactive.html"
+  ]
+}

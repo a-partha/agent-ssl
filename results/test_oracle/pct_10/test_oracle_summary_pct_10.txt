@@ -1,0 +1,86 @@
+==============================================================================
+TEST ORACLE & SELECTION REGRET (pct_10)
+==============================================================================
+Split          : pct_10
+Held-Out Set   : 118,108 rows (4,064 fraud)
+Candidate Pool : 34 programs scored (PR-AUC)
+
+------------------------------------------------------------------------------
+1. BEST ORACLE SCORE BY TRACK
+   Q(A*) = Highest Held-Out Set PR-AUC in track (higher is better)
+------------------------------------------------------------------------------
+Track        | Best Program (A*)                  | Best Q(A*)
+-------------+------------------------------------+-----------
+AgentSL_N    | AgentSL_N_draft1_d0                |     0.4633
+AgentSL_U    | AgentSL_U_draft1_d2                |     0.4715
+AgentSSL_N   | AgentSSL_N_improve4_d0             |     0.4414
+AgentSSL_U   | AgentSSL_U_warmstart_d0            |     0.4404
+------------------------------------------------------------------------------
+Best Oracle Q(A*) : AgentSL_U_draft1_d2 (0.4715)
+
+------------------------------------------------------------------------------
+2. SELECTION REGRET BY TRACK (Rsel = Q(A*) - Q(As))
+   Q(As) = Selected program Held-Out Set PR-AUC (higher is better)
+   Rsel  = Selection regret; 10-seed rows show mean across seeds (lower is better)
+------------------------------------------------------------------------------
+[AgentSL_N] Best Oracle: AgentSL_N_draft1_d0 (Q(A*) = 0.4633)
+  Selection Strategy             | Selected (As)       |  Q(As) |   Rsel
+  -------------------------------+---------------------+--------+-------
+  Feedback Metric Selection      | AgentSL_N_draft3_d3 | 0.4620 | 0.0013
+  Unsupervised Selection         | AgentSL_N_draft3_d3 | 0.4620 | 0.0013
+  IID Selection (10-seed avg)    | AgentSL_N_draft4_d1 | 0.4445 | 0.0188
+  Active Selection (10-seed avg) | AgentSL_N_draft3_d3 | 0.4478 | 0.0156
+  ----------------------------------------------------------------------------
+  Best (AgentSL_N): Feedback Metric Selection, Unsupervised Selection -> AgentSL_N_draft3_d3 (Rsel = 0.0013)
+
+[AgentSL_U] Best Oracle: AgentSL_U_draft1_d2 (Q(A*) = 0.4715)
+  Selection Strategy             | Selected (As)          |  Q(As) |   Rsel
+  -------------------------------+------------------------+--------+-------
+  Feedback Metric Selection      | AgentSL_U_warmstart_d0 | 0.4404 | 0.0311
+  Unsupervised Selection         | AgentSL_U_draft1_d2    | 0.4715 | 0.0000
+  IID Selection (10-seed avg)    | AgentSL_U_draft1_d2    | 0.4625 | 0.0090
+  Active Selection (10-seed avg) | AgentSL_U_draft1_d2    | 0.4639 | 0.0076
+  ----------------------------------------------------------------------------
+  Best (AgentSL_U): Unsupervised Selection -> AgentSL_U_draft1_d2 (Rsel = 0.0000)
+
+[AgentSSL_N] Best Oracle: AgentSSL_N_improve4_d0 (Q(A*) = 0.4414)
+  Selection Strategy             | Selected (As)          |  Q(As) |   Rsel
+  -------------------------------+------------------------+--------+-------
+  Feedback Metric Selection      | AgentSSL_N_improve2_d0 | 0.4404 | 0.0010
+  Unsupervised Selection         | AgentSSL_N_improve5_d0 | 0.3724 | 0.0689
+  IID Selection (10-seed avg)    | AgentSSL_N_improve3_d2 | 0.4172 | 0.0242
+  Active Selection (10-seed avg) | AgentSSL_N_improve4_d0 | 0.3961 | 0.0453
+  ----------------------------------------------------------------------------
+  Best (AgentSSL_N): Feedback Metric Selection -> AgentSSL_N_improve2_d0 (Rsel = 0.0010)
+
+[AgentSSL_U] Best Oracle: AgentSSL_U_warmstart_d0 (Q(A*) = 0.4404)
+  Selection Strategy             | Selected (As)                |  Q(As) |   Rsel
+  -------------------------------+------------------------------+--------+-------
+  Feedback Metric Selection      | AgentSSL_U_draft5_d2         | 0.2893 | 0.1510
+  Unsupervised Selection         | AgentSSL_U_draft4_d1         | 0.2509 | 0.1895
+  IID Selection (10-seed avg)    | AgentSSL_U_recover_draft4_d4 | 0.3265 | 0.1139
+  Active Selection (10-seed avg) | AgentSSL_U_warmstart_d0      | 0.4092 | 0.0312
+  ----------------------------------------------------------------------------
+  Best (AgentSSL_U): Active Selection (10-seed avg) -> AgentSSL_U_warmstart_d0 (Rsel = 0.0312)
+
+------------------------------------------------------------------------------
+3. FULL POOL SELECTION REGRET (Best Q(A*) = 0.4715)
+   Q(As) = Selected program Held-Out Set PR-AUC (higher is better)
+   Rsel  = Selection regret; 10-seed rows show mean across seeds (lower is better)
+------------------------------------------------------------------------------
+Selection Strategy             | Selected (As)        |  Q(As) |   Rsel
+-------------------------------+----------------------+--------+-------
+Feedback Metric (Noisy Val)    | AgentSL_N_draft3_d3  | 0.4620 | 0.0095
+Feedback Metric (Unsup.)       | AgentSSL_U_draft5_d2 | 0.2893 | 0.1821
+Unsupervised Selection         | AgentSSL_U_draft4_d1 | 0.2509 | 0.2206
+IID Selection (10-seed avg)    | AgentSL_U_draft1_d2  | 0.4299 | 0.0416
+Active Selection (10-seed avg) | AgentSL_N_draft3_d3  | 0.3921 | 0.0794
+------------------------------------------------------------------------------
+Best Overall : Feedback Metric (Noisy Val) -> AgentSL_N_draft3_d3 (Rsel = 0.0095)
+
+==============================================================================
+TEST ORACLE EVALUATION COMPLETE (pct_10)
+==============================================================================
+Saved JSON   : results\test_oracle\pct_10\selection_regret.json
+Saved CSV    : results\test_oracle\pct_10\oracle_scores.csv
+Saved Report : results\test_oracle\pct_10\test_oracle_summary.txt

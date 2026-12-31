@@ -1,0 +1,74 @@
+===========================================================================
+PERFORMANCE ANALYSIS: ADDITIONAL MEASURES (pct_10)
+===========================================================================
+Split          : pct_10
+Candidate pool : 34 programs (cached test_preds)
+
+---------------------------------------------------------------------------
+1. WARM-START TEMPLATE VS. BEST ORACLE SCORE Q(A*)
+   Gain = Q(A*) - Warm-Start (PR-AUC lift; higher is better)
+---------------------------------------------------------------------------
+Track          |     Warm-Start |     Best Q(A*) |                     Gain
+---------------+----------------+----------------+-------------------------
+AgentSL_N      |         0.4404 |         0.4633 |          +0.0229 (+5.2%)
+AgentSL_U      |         0.4404 |         0.4715 |          +0.0311 (+7.1%)
+AgentSSL_N     |         0.4404 |         0.4414 |          +0.0010 (+0.2%)
+AgentSSL_U     |         0.4404 |         0.4404 |          +0.0000 (+0.0%)
+---------------------------------------------------------------------------
+Best Program     : AgentSL_U_draft1_d2 (0.4715 PR-AUC)
+Warm-Start Score : 0.4404 PR-AUC
+Gain             : +0.0311 PR-AUC (+7.1% lift)
+
+---------------------------------------------------------------------------
+1B. WARM-START TEMPLATE VS. WINNING SELECTED MODEL Q(As)
+    Lowest-regret selector per track; Gain = Q(As) - Warm-Start
+---------------------------------------------------------------------------
+Track        | Selector     | Warm-Start |    Q(As) |                  Gain
+-------------+--------------+------------+----------+----------------------
+AgentSL_N    | Active       |     0.4404 |   0.4620 |       +0.0216 (+4.9%)
+AgentSL_U    | Active       |     0.4404 |   0.4715 |       +0.0311 (+7.1%)
+AgentSSL_N   | Active       |     0.4404 |   0.4414 |       +0.0010 (+0.2%)
+AgentSSL_U   | Active       |     0.4404 |   0.4404 |       +0.0000 (+0.0%)
+---------------------------------------------------------------------------
+Winning Overall  : AgentSL_U_draft1_d2 via IID (0.4715 PR-AUC)
+Warm-Start Score : 0.4404 PR-AUC
+Gain             : +0.0311 PR-AUC (+7.1% lift)
+
+---------------------------------------------------------------------------
+2. BUDGET SCALING & SEED CONSISTENCY (10 Seeds, Full Pool)
+   Rsel = Mean (+/-SD) regret across seeds (lower is better)
+   Fraud Caught = Avg fraud found in budget (IID / Active)
+---------------------------------------------------------------------------
+Budget | IID Selection Rsel | Active Selection Rsel | Fraud Caught | Winner
+-------+--------------------+-----------------------+--------------+-------
+     5 | 0.0595 (+/-0.0499) | 0.0606 (+/-0.0710)    |   1.0 /  0.7 | IID   
+    10 | 0.0515 (+/-0.0778) | 0.0458 (+/-0.0691)    |   1.0 /  1.3 | Active
+    25 | 0.0416 (+/-0.0791) | 0.0794 (+/-0.0892)    |   1.0 /  2.9 | IID   
+    50 | 0.0594 (+/-0.0784) | 0.0167 (+/-0.0291)    |   2.0 /  7.6 | Active
+   100 | 0.0183 (+/-0.0177) | 0.0093 (+/-0.0083)    |   3.0 / 14.7 | Active
+---------------------------------------------------------------------------
+Avg Seed SD (IID Selection)    : 0.0606
+Avg Seed SD (Active Selection) : 0.0533
+
+---------------------------------------------------------------------------
+3. FEEDBACK CORRELATION (Proxy Score F vs. Oracle Score)
+   Pearson r (-1.0 to +1.0): +1.0 = reliable, -1.0 = backwards
+---------------------------------------------------------------------------
+Feedback Group                 |    Pearson r | Guide Quality              
+-------------------------------+--------------+----------------------------
+Noisy validation (all)         |      +0.9790 | Reliable guide             
+Unsupervised (all)             |      -0.7501 | Misleading guide           
+AgentSL_N                      |      +0.9035 | Reliable guide             
+AgentSL_U                      |      -0.6136 | Misleading guide           
+AgentSSL_N                     |      +0.9938 | Reliable guide             
+AgentSSL_U                     |      -0.4113 | Misleading guide           
+
+===========================================================================
+PERFORMANCE ANALYSIS COMPLETE (pct_10)
+===========================================================================
+JSON   : results\performance_analysis\pct_10\performance_metrics.json
+CSV    : results\performance_analysis\pct_10\budget_scaling.csv
+Report : results\performance_analysis\pct_10\performance_summary.txt
+Plot   : results\performance_analysis\pct_10\budget_scaling.png
+Plot   : results\performance_analysis\pct_10\feedback_correlation.png
+Plot   : results\performance_analysis\pct_10\pr_curve_interactive.html

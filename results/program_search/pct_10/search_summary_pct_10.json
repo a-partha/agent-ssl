@@ -1,0 +1,29 @@
+{
+  "split": "pct_10",
+  "model_name": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "target_metric": "PR-AUC",
+  "total_new_valid_scripts": 34,
+  "total_in_candidate_pool": 34,
+  "tracks": {
+    "AgentSL_N": {
+      "feedback_metric": "noisy_validation_pr_auc",
+      "saved_scripts": 7,
+      "best_proxy_score": 0.564712
+    },
+    "AgentSL_U": {
+      "feedback_metric": "unsupervised_metric",
+      "saved_scripts": 9,
+      "best_proxy_score": 0.709917
+    },
+    "AgentSSL_N": {
+      "feedback_metric": "noisy_validation_pr_auc",
+      "saved_scripts": 8,
+      "best_proxy_score": 0.493571
+    },
+    "AgentSSL_U": {
+      "feedback_metric": "unsupervised_metric",
+      "saved_scripts": 10,
+      "best_proxy_score": 0.746318
+    }
+  }
+}

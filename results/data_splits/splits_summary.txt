@@ -1,0 +1,44 @@
+============================================================================================
+DATA SPLITS & 3-SEED ABLATION SETUP (100% OF DATASET USED)
+============================================================================================
+Source Dataset : data\source_data\train_transaction.csv
+Target Metric  : PR-AUC (locked for imbalanced fraud evaluation)
+
+--------------------------------------------------------------------------------------------
+1. TIME-ORDER SPLIT & CLASS BALANCE (80% HISTORICAL POOL / 20% HELD-OUT)
+   Sorted by TransactionDT so Held-Out Dataset contains only future rows
+--------------------------------------------------------------------------------------------
+Dataset Partition            |         Rows |    Fraud Cases |    Fraud %
+-----------------------------+--------------+----------------+-----------
+Entire Dataset (Raw)         |      590,540 |         20,663 |      3.50%
+Historical Pool (80%)        |      472,432 |         16,599 |      3.51%
+Held-Out Dataset (20%)       |      118,108 |          4,064 |      3.44%
+--------------------------------------------------------------------------------------------
+Temporal Guard : Pool max DT (12192842) <= Held-Out min DT (12192900)
+Hidden Labels  : data\hidden/held_out_y.csv
+
+--------------------------------------------------------------------------------------------
+2. ABLATION (1% LABELED / 99% UNLABELED) ACROSS 3 SEEDS
+   Labeled Dataset = stratified sample | Unlabeled Dataset = remaining pool (labels stripped)
+--------------------------------------------------------------------------------------------
+Seed     | Labeled Rows |   Labeled Fraud (%) | Unlabeled Rows |   Unlabeled Fraud (%)
+---------+--------------+---------------------+----------------+----------------------
+seed_0   |        4,724 |         166 (3.51%) |        467,708 |        16,433 (3.51%)
+seed_1   |        4,724 |         166 (3.51%) |        467,708 |        16,433 (3.51%)
+seed_2   |        4,724 |         166 (3.51%) |        467,708 |        16,433 (3.51%)
+
+--------------------------------------------------------------------------------------------
+2. ABLATION (10% LABELED / 90% UNLABELED) ACROSS 3 SEEDS
+   Labeled Dataset = stratified sample | Unlabeled Dataset = remaining pool (labels stripped)
+--------------------------------------------------------------------------------------------
+Seed     | Labeled Rows |   Labeled Fraud (%) | Unlabeled Rows |   Unlabeled Fraud (%)
+---------+--------------+---------------------+----------------+----------------------
+seed_0   |       47,243 |       1,660 (3.51%) |        425,189 |        14,939 (3.51%)
+seed_1   |       47,243 |       1,660 (3.51%) |        425,189 |        14,939 (3.51%)
+seed_2   |       47,243 |       1,660 (3.51%) |        425,189 |        14,939 (3.51%)
+
+============================================================================================
+DATA SPLITS COMPLETE
+============================================================================================
+JSON   : results\data_splits\splits_summary.json
+Report : results\data_splits\splits_summary.txt

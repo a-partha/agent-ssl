@@ -1,0 +1,505 @@
+{
+  "split": "pct_1",
+  "held_out_size": 118108,
+  "held_out_fraud_count": 4064,
+  "total_candidates_scored": 33,
+  "overall_best_oracle": {
+    "program_id": "AgentSSL_N_improve4_d1",
+    "track": "AgentSSL_N",
+    "best_oracle_score": 0.392422
+  },
+  "best_overall_selection_strategy": {
+    "strategy": "Feedback Metric (Noisy Val)",
+    "selected_program": "AgentSSL_N_improve5_d0",
+    "selection_regret": 0.010873
+  },
+  "track_best_oracle": {
+    "AgentSL_N": {
+      "best_program": "AgentSL_N_draft2_d1",
+      "best_oracle_score": 0.382229
+    },
+    "AgentSL_U": {
+      "best_program": "AgentSL_U_draft4_d0",
+      "best_oracle_score": 0.387156
+    },
+    "AgentSSL_N": {
+      "best_program": "AgentSSL_N_improve4_d1",
+      "best_oracle_score": 0.392422
+    },
+    "AgentSSL_U": {
+      "best_program": "AgentSSL_U_draft4_d3",
+      "best_oracle_score": 0.387855
+    }
+  },
+  "selection_regret_overall": {
+    "Feedback Metric Selection (Noisy Val)": {
+      "selected_program": "AgentSSL_N_improve5_d0",
+      "selected_track": "AgentSSL_N",
+      "selected_program_test_score": 0.381549,
+      "best_oracle_score": 0.392422,
+      "selection_regret": 0.010873
+    },
+    "Feedback Metric Selection (Unsupervised)": {
+      "selected_program": "AgentSL_U_draft3_d0",
+      "selected_track": "AgentSL_U",
+      "selected_program_test_score": 0.368783,
+      "best_oracle_score": 0.392422,
+      "selection_regret": 0.023638
+    },
+    "Unsupervised Selection": {
+      "selected_program": "AgentSL_U_draft3_d0",
+      "selected_track": "AgentSL_U",
+      "selected_program_test_score": 0.368783,
+      "best_oracle_score": 0.392422,
+      "selection_regret": 0.023638
+    },
+    "IID Selection": {
+      "selected_program": "AgentSL_U_improve2_d0",
+      "selected_track": "AgentSL_U",
+      "selected_program_test_score": 0.384517,
+      "best_oracle_score": 0.392422,
+      "selection_regret": 0.007905,
+      "mean_seed_test_score": 0.322245,
+      "mean_seed_regret": 0.070177,
+      "sd_seed_regret": 0.061199
+    },
+    "Active Selection": {
+      "selected_program": "AgentSL_N_improve3_d2",
+      "selected_track": "AgentSL_N",
+      "selected_program_test_score": 0.359029,
+      "best_oracle_score": 0.392422,
+      "selection_regret": 0.033392,
+      "mean_seed_test_score": 0.361215,
+      "mean_seed_regret": 0.031207,
+      "sd_seed_regret": 0.033464
+    }
+  },
+  "selection_regret_by_track": {
+    "AgentSL_N": {
+      "best_program": "AgentSL_N_draft2_d1",
+      "best_oracle_score": 0.382229,
+      "best_selection_strategy": "Feedback Metric Selection",
+      "lowest_regret": 0.007315,
+      "Feedback Metric Selection": {
+        "selected_program": "AgentSL_N_draft1_d1",
+        "selected_track": "AgentSL_N",
+        "selected_program_test_score": 0.374914,
+        "best_oracle_score": 0.382229,
+        "selection_regret": 0.007315
+      },
+      "Unsupervised Selection": {
+        "selected_program": "AgentSL_N_draft3_d2",
+        "selected_track": "AgentSL_N",
+        "selected_program_test_score": 0.355718,
+        "best_oracle_score": 0.382229,
+        "selection_regret": 0.026511
+      },
+      "IID Selection": {
+        "selected_program": "AgentSL_N_draft3_d2",
+        "selected_track": "AgentSL_N",
+        "selected_program_test_score": 0.355718,
+        "best_oracle_score": 0.382229,
+        "selection_regret": 0.026511,
+        "mean_seed_test_score": 0.362676,
+        "mean_seed_regret": 0.019553,
+        "sd_seed_regret": 0.009881
+      },
+      "Active Selection": {
+        "selected_program": "AgentSL_N_improve2_d2",
+        "selected_track": "AgentSL_N",
+        "selected_program_test_score": 0.378757,
+        "best_oracle_score": 0.382229,
+        "selection_regret": 0.003472,
+        "mean_seed_test_score": 0.37105,
+        "mean_seed_regret": 0.011179,
+        "sd_seed_regret": 0.010035
+      }
+    },
+    "AgentSL_U": {
+      "best_program": "AgentSL_U_draft4_d0",
+      "best_oracle_score": 0.387156,
+      "best_selection_strategy": "Active Selection (10-seed avg)",
+      "lowest_regret": 0.008789,
+      "Feedback Metric Selection": {
+        "selected_program": "AgentSL_U_draft3_d0",
+        "selected_track": "AgentSL_U",
+        "selected_program_test_score": 0.368783,
+        "best_oracle_score": 0.387156,
+        "selection_regret": 0.018373
+      },
+      "Unsupervised Selection": {
+        "selected_program": "AgentSL_U_draft3_d0",
+        "selected_track": "AgentSL_U",
+        "selected_program_test_score": 0.368783,
+        "best_oracle_score": 0.387156,
+        "selection_regret": 0.018373
+      },
+      "IID Selection": {
+        "selected_program": "AgentSL_U_improve2_d0",
+        "selected_track": "AgentSL_U",
+        "selected_program_test_score": 0.384517,
+        "best_oracle_score": 0.387156,
+        "selection_regret": 0.002639,
+        "mean_seed_test_score": 0.331516,
+        "mean_seed_regret": 0.05564,
+        "sd_seed_regret": 0.048107
+      },
+      "Active Selection": {
+        "selected_program": "AgentSL_U_improve2_d0",
+        "selected_track": "AgentSL_U",
+        "selected_program_test_score": 0.384517,
+        "best_oracle_score": 0.387156,
+        "selection_regret": 0.002639,
+        "mean_seed_test_score": 0.378367,
+        "mean_seed_regret": 0.008789,
+        "sd_seed_regret": 0.00829
+      }
+    },
+    "AgentSSL_N": {
+      "best_program": "AgentSSL_N_improve4_d1",
+      "best_oracle_score": 0.392422,
+      "best_selection_strategy": "Unsupervised Selection",
+      "lowest_regret": 0.0,
+      "Feedback Metric Selection": {
+        "selected_program": "AgentSSL_N_improve5_d0",
+        "selected_track": "AgentSSL_N",
+        "selected_program_test_score": 0.381549,
+        "best_oracle_score": 0.392422,
+        "selection_regret": 0.010873
+      },
+      "Unsupervised Selection": {
+        "selected_program": "AgentSSL_N_improve4_d1",
+        "selected_track": "AgentSSL_N",
+        "selected_program_test_score": 0.392422,
+        "best_oracle_score": 0.392422,
+        "selection_regret": 0.0
+      },
+      "IID Selection": {
+        "selected_program": "AgentSSL_N_draft5_d0",
+        "selected_track": "AgentSSL_N",
+        "selected_program_test_score": 0.379984,
+        "best_oracle_score": 0.392422,
+        "selection_regret": 0.012438,
+        "mean_seed_test_score": 0.371197,
+        "mean_seed_regret": 0.021225,
+        "sd_seed_regret": 0.015812
+      },
+      "Active Selection": {
+        "selected_program": "AgentSSL_N_draft4_d0",
+        "selected_track": "AgentSSL_N",
+        "selected_program_test_score": 0.378753,
+        "best_oracle_score": 0.392422,
+        "selection_regret": 0.013669,
+        "mean_seed_test_score": 0.376858,
+        "mean_seed_regret": 0.015564,
+        "sd_seed_regret": 0.010022
+      }
+    },
+    "AgentSSL_U": {
+      "best_program": "AgentSSL_U_draft4_d3",
+      "best_oracle_score": 0.387855,
+      "best_selection_strategy": "Active Selection (10-seed avg)",
+      "lowest_regret": 0.006352,
+      "Feedback Metric Selection": {
+        "selected_program": "AgentSSL_U_improve3_d0",
+        "selected_track": "AgentSSL_U",
+        "selected_program_test_score": 0.157857,
+        "best_oracle_score": 0.387855,
+        "selection_regret": 0.229998
+      },
+      "Unsupervised Selection": {
+        "selected_program": "AgentSSL_U_improve3_d0",
+        "selected_track": "AgentSSL_U",
+        "selected_program_test_score": 0.157857,
+        "best_oracle_score": 0.387855,
+        "selection_regret": 0.229998
+      },
+      "IID Selection": {
+        "selected_program": "AgentSSL_U_draft4_d3",
+        "selected_track": "AgentSSL_U",
+        "selected_program_test_score": 0.387855,
+        "best_oracle_score": 0.387855,
+        "selection_regret": 0.0,
+        "mean_seed_test_score": 0.345855,
+        "mean_seed_regret": 0.042,
+        "sd_seed_regret": 0.073928
+      },
+      "Active Selection": {
+        "selected_program": "AgentSSL_U_draft4_d3",
+        "selected_track": "AgentSSL_U",
+        "selected_program_test_score": 0.387855,
+        "best_oracle_score": 0.387855,
+        "selection_regret": 0.0,
+        "mean_seed_test_score": 0.381503,
+        "mean_seed_regret": 0.006352,
+        "sd_seed_regret": 0.013367
+      }
+    }
+  },
+  "oracle_scores": [
+    {
+      "oracle_rank": 1,
+      "program_id": "AgentSSL_N_improve4_d1",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.392422,
+      "oracle_sd": 0.003007,
+      "selection_regret": 0.0
+    },
+    {
+      "oracle_rank": 2,
+      "program_id": "AgentSSL_U_draft4_d3",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.387855,
+      "oracle_sd": 0.005315,
+      "selection_regret": 0.004567
+    },
+    {
+      "oracle_rank": 3,
+      "program_id": "AgentSL_U_draft4_d0",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.387156,
+      "oracle_sd": 0.009525,
+      "selection_regret": 0.005266
+    },
+    {
+      "oracle_rank": 4,
+      "program_id": "AgentSSL_N_improve2_d0",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.384548,
+      "oracle_sd": 0.00627,
+      "selection_regret": 0.007874
+    },
+    {
+      "oracle_rank": 5,
+      "program_id": "AgentSL_U_improve2_d0",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.384517,
+      "oracle_sd": 0.002474,
+      "selection_regret": 0.007905
+    },
+    {
+      "oracle_rank": 6,
+      "program_id": "AgentSL_N_draft2_d1",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.382229,
+      "oracle_sd": 0.003418,
+      "selection_regret": 0.010193
+    },
+    {
+      "oracle_rank": 7,
+      "program_id": "AgentSSL_N_improve3_d0",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.382077,
+      "oracle_sd": 0.001862,
+      "selection_regret": 0.010345
+    },
+    {
+      "oracle_rank": 8,
+      "program_id": "AgentSL_N_warmstart_d0",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.381897,
+      "oracle_sd": 0.006317,
+      "selection_regret": 0.010525
+    },
+    {
+      "oracle_rank": 9,
+      "program_id": "AgentSL_U_warmstart_d0",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.381897,
+      "oracle_sd": 0.006317,
+      "selection_regret": 0.010525
+    },
+    {
+      "oracle_rank": 10,
+      "program_id": "AgentSSL_N_warmstart_d0",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.381897,
+      "oracle_sd": 0.006317,
+      "selection_regret": 0.010525
+    },
+    {
+      "oracle_rank": 11,
+      "program_id": "AgentSSL_U_warmstart_d0",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.381897,
+      "oracle_sd": 0.006317,
+      "selection_regret": 0.010525
+    },
+    {
+      "oracle_rank": 12,
+      "program_id": "AgentSSL_N_improve5_d0",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.381549,
+      "oracle_sd": 0.009062,
+      "selection_regret": 0.010873
+    },
+    {
+      "oracle_rank": 13,
+      "program_id": "AgentSL_N_draft4_d0",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.380513,
+      "oracle_sd": 0.005687,
+      "selection_regret": 0.011909
+    },
+    {
+      "oracle_rank": 14,
+      "program_id": "AgentSSL_N_draft5_d0",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.379984,
+      "oracle_sd": 0.00258,
+      "selection_regret": 0.012438
+    },
+    {
+      "oracle_rank": 15,
+      "program_id": "AgentSL_N_improve2_d2",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.378757,
+      "oracle_sd": 0.006913,
+      "selection_regret": 0.013665
+    },
+    {
+      "oracle_rank": 16,
+      "program_id": "AgentSSL_N_draft4_d0",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.378753,
+      "oracle_sd": 0.008668,
+      "selection_regret": 0.013668
+    },
+    {
+      "oracle_rank": 17,
+      "program_id": "AgentSL_N_draft1_d1",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.374914,
+      "oracle_sd": 0.0181,
+      "selection_regret": 0.017508
+    },
+    {
+      "oracle_rank": 18,
+      "program_id": "AgentSL_N_recover_draft4_d1",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.372094,
+      "oracle_sd": 0.007093,
+      "selection_regret": 0.020328
+    },
+    {
+      "oracle_rank": 19,
+      "program_id": "AgentSL_U_draft5_d1",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.371835,
+      "oracle_sd": 0.00456,
+      "selection_regret": 0.020587
+    },
+    {
+      "oracle_rank": 20,
+      "program_id": "AgentSL_U_draft3_d0",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.368783,
+      "oracle_sd": 0.004526,
+      "selection_regret": 0.023638
+    },
+    {
+      "oracle_rank": 21,
+      "program_id": "AgentSL_U_draft1_d1",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.367542,
+      "oracle_sd": 0.004124,
+      "selection_regret": 0.02488
+    },
+    {
+      "oracle_rank": 22,
+      "program_id": "AgentSL_N_improve3_d2",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.359029,
+      "oracle_sd": 0.01011,
+      "selection_regret": 0.033392
+    },
+    {
+      "oracle_rank": 23,
+      "program_id": "AgentSL_N_draft3_d2",
+      "track": "AgentSL_N",
+      "oracle_pr_auc": 0.355718,
+      "oracle_sd": 0.004304,
+      "selection_regret": 0.036704
+    },
+    {
+      "oracle_rank": 24,
+      "program_id": "AgentSSL_N_draft3_d3",
+      "track": "AgentSSL_N",
+      "oracle_pr_auc": 0.347044,
+      "oracle_sd": 0.001879,
+      "selection_regret": 0.045378
+    },
+    {
+      "oracle_rank": 25,
+      "program_id": "AgentSSL_U_draft2_d1",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.342205,
+      "oracle_sd": 0.014995,
+      "selection_regret": 0.050217
+    },
+    {
+      "oracle_rank": 26,
+      "program_id": "AgentSL_U_draft2_d0",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.338282,
+      "oracle_sd": 0.007345,
+      "selection_regret": 0.05414
+    },
+    {
+      "oracle_rank": 27,
+      "program_id": "AgentSL_U_recover_draft5_d0",
+      "track": "AgentSL_U",
+      "oracle_pr_auc": 0.274571,
+      "oracle_sd": 0.00539,
+      "selection_regret": 0.117851
+    },
+    {
+      "oracle_rank": 28,
+      "program_id": "AgentSSL_U_improve4_d0",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.218491,
+      "oracle_sd": 0.006585,
+      "selection_regret": 0.173931
+    },
+    {
+      "oracle_rank": 29,
+      "program_id": "AgentSSL_U_draft1_d0",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.209023,
+      "oracle_sd": 0.014879,
+      "selection_regret": 0.183399
+    },
+    {
+      "oracle_rank": 30,
+      "program_id": "AgentSSL_U_improve1_d0",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.205842,
+      "oracle_sd": 0.011343,
+      "selection_regret": 0.18658
+    },
+    {
+      "oracle_rank": 31,
+      "program_id": "AgentSSL_U_improve5_d0",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.192334,
+      "oracle_sd": 0.01192,
+      "selection_regret": 0.200088
+    },
+    {
+      "oracle_rank": 32,
+      "program_id": "AgentSSL_U_improve3_d0",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.157857,
+      "oracle_sd": 0.00149,
+      "selection_regret": 0.234565
+    },
+    {
+      "oracle_rank": 33,
+      "program_id": "AgentSSL_U_draft5_d1",
+      "track": "AgentSSL_U",
+      "oracle_pr_auc": 0.044134,
+      "oracle_sd": 0.003354,
+      "selection_regret": 0.348287
+    }
+  ]
+}
