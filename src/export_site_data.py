@@ -555,10 +555,10 @@ def export_split(base_dir: Path, split_tag: str) -> dict[str, Any]:
         capacities = list(range(1, 11))
         daily_impact = {
             "selected_program": selected_pid,
-            "selected_label": method_label_map.get(selected_pid, selected_pid),
+            "selected_label": strip_baseline_suffix(method_label_map.get(selected_pid, selected_pid)),
             "selected_strategy": selected_strategy,
             "warm_program": warm_pid,
-            "warm_label": method_label_map.get(warm_pid, warm_pid),
+            "warm_label": strip_baseline_suffix(method_label_map.get(warm_pid, warm_pid)),
             "selected_curve": compute_alert_curve(preds_map[selected_pid].mean(axis=0), held_out_y, capacities),
             "warm_curve": compute_alert_curve(preds_map[warm_pid].mean(axis=0), held_out_y, capacities),
         }

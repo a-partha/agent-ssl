@@ -647,7 +647,7 @@
           textposition: "outside",
           textfont: { family: FONT, size: 12, color: COLORS.ink },
           cliponaxis: false,
-          hovertemplate: "<b>%{x}</b><br>Noisy Validation: %{y} valid programs<extra></extra>",
+          hovertemplate: "<b>%{x}</b><br>Noisy Validation: %{y} Models<extra></extra>",
         },
         {
           type: "bar",
@@ -660,7 +660,7 @@
           textposition: "outside",
           textfont: { family: FONT, size: 12, color: COLORS.ink },
           cliponaxis: false,
-          hovertemplate: "<b>%{x}</b><br>Unsupervised Metrics: %{y} valid programs<extra></extra>",
+          hovertemplate: "<b>%{x}</b><br>Unsupervised Metrics: %{y} Models<extra></extra>",
         },
       ],
       layout,
@@ -763,13 +763,23 @@
       PLOTLY_CFG
     );
 
-    const liftStr = meta.lift_pct != null ? `${meta.lift_pct >= 0 ? "+" : ""}${meta.lift_pct.toFixed(1)}%` : "N/A";
-    $("key-finding-callout").innerHTML = takeawayCallout(
-      "Key Insight",
-      `Max precision gained over baseline is <span class="callout-metric">${liftStr}</span> by ` +
-        `<strong>${esc(meta.best_agent_type)}</strong> with <strong>${esc(meta.best_feedback_type)}</strong> feedback metric ` +
-        `using <strong>${esc(meta.best_model_name)}</strong> techniques.`
-    );
+    const calloutEl = $("key-finding-callout");
+    if (calloutEl) {
+      const section = calloutEl.closest(".case-section");
+      const heading = section?.querySelector(".section-title");
+      if (heading && calloutEl.previousElementSibling !== heading) {
+        heading.insertAdjacentElement("afterend", calloutEl);
+      }
+      calloutEl.style.marginBottom = "0.9rem";
+
+      const liftStr = meta.lift_pct != null ? `${meta.lift_pct >= 0 ? "+" : ""}${meta.lift_pct.toFixed(1)}%` : "N/A";
+      calloutEl.innerHTML = takeawayCallout(
+        "Key Insight",
+        `Overall, the best Oracle model achieved a <span class="callout-metric">${liftStr}</span> gain in average precision over the baseline ` +
+          `from <strong>${esc(meta.best_agent_type)}</strong>, guided by <strong>${esc(meta.best_feedback_type)}</strong> ` +
+          `using <strong>${esc(meta.best_model_name)}</strong>.`
+      );
+    }
   }
 
   // 04. Budget Scaling Tab
@@ -817,7 +827,7 @@
     const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
 
     const layout = editorialLayout({ height: CHART_HEIGHT_FULL, hasLegend: true, bottomMargin: 46 });
-    layout.xaxis.title = { ...layout.xaxis.title, text: "Label" };
+    layout.xaxis.title = { ...layout.xaxis.title, text: "Labels" };
     layout.xaxis.tickvals = xs;
     layout.xaxis.tickformat = ",d";
     layout.yaxis.title = { ...layout.yaxis.title, text: "Selection Regret" };
@@ -960,9 +970,9 @@
       x: starCurve.recall_pct,
       y: starCurve.precision_pct,
       customdata: starCurve.thresholds,
-      name: `Best Oracle Model (${fmt4(cur.a_star_score)})`,
+      name: `Track Best Oracle (${fmt4(cur.a_star_score)})`,
       line: ORACLE_LINE,
-      hovertemplate: `<b>Best Oracle Model</b><br>${esc(cur.a_star_label)}<br>Recall: %{x:.1f}%<br>Precision: %{y:.1f}%<br>Threshold: %{customdata:.4f}<extra></extra>`,
+      hovertemplate: `<b>Track Best Oracle</b><br>${esc(cur.a_star_label)}<br>Recall: %{x:.1f}%<br>Precision: %{y:.1f}%<br>Threshold: %{customdata:.4f}<extra></extra>`,
     });
     traces.push({
       type: "scatter",
@@ -1111,8 +1121,9 @@
 
     const curS = di.selected_curve.find((r) => r.capacity_pct === state.capacityPct);
     const curB = di.warm_curve.find((r) => r.capacity_pct === state.capacityPct);
-    const diffR = curS.fraud_recall_pct - curB.fraud_recall_pct;
-    const diffP = curS.true_fraud_pct - curB.true_fraud_pct;
+    const r1 = (v) => Number(Number(v).toFixed(1));
+    const diffR = Number((r1(curS.fraud_recall_pct) - r1(curB.fraud_recall_pct)).toFixed(1));
+    const diffP = Number((r1(curS.true_fraud_pct) - r1(curB.true_fraud_pct)).toFixed(1));
 
     opsKpis.innerHTML =
       kpiCard({
