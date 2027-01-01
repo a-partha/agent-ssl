@@ -1121,7 +1121,7 @@
         sub: `<span class="mono-num">${diffR >= 0 ? "+" : ""}${diffR.toFixed(1)}</span> pp vs. baseline (<span class="mono-num">${curB.fraud_recall_pct.toFixed(1)}%</span>)`,
       }) +
       kpiCard({
-        label: `Precision@${state.capacityPct})`,
+        label: `Precision@${state.capacityPct}`,
         value: `${curS.true_fraud_pct.toFixed(1)}%`,
         sub: `<span class="mono-num">${diffP >= 0 ? "+" : ""}${diffP.toFixed(1)}</span> pp vs. baseline (<span class="mono-num">${curB.true_fraud_pct.toFixed(1)}%</span>)`,
       });
