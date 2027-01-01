@@ -770,7 +770,7 @@
       if (heading && calloutEl.previousElementSibling !== heading) {
         heading.insertAdjacentElement("afterend", calloutEl);
       }
-      calloutEl.style.marginBottom = "0.9rem";
+      calloutEl.style.marginBottom = "1.15rem";
 
       const liftStr = meta.lift_pct != null ? `${meta.lift_pct >= 0 ? "+" : ""}${meta.lift_pct.toFixed(1)}%` : "N/A";
       calloutEl.innerHTML = takeawayCallout(
