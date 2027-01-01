@@ -1,8 +1,8 @@
-# AgentSSL: Fraud Detection When Labeled Data Is Scarce
+# Agentic Fraud Detection When Labeled Data Is Scarce
 
-**[Live Interactive Case Study](https://a-partha.github.io/agent-ssl)**
+**[Live Interactive Use-Case](https://a-partha.github.io/agent-ssl)**
 
-An end-to-end empirical benchmark and interactive case study evaluating whether autonomous Machine Learning Engineering (MLE) agents can leverage unlabeled transaction data for high-imbalance fraud detection, and how to select the best production model under strict annotation budgets.
+An end-to-end empirical benchmark evaluating whether autonomous Machine Learning Engineering (MLE) agents can leverage unlabeled transaction data for high-imbalance fraud detection, and how to select the best production model under strict annotation budgets.
 
 Inspired by the paper [*"AgentSSL: Can MLE Agents Leverage Unlabeled Data?"*](https://arxiv.org/pdf/2611.17323v1) by Lin et al. (`DOI: 10.48550/arXiv.2611.17323`).
 
@@ -149,4 +149,4 @@ python src/export_site_data.py
 
 - **Paper:** Lin et al., *"AgentSSL: Can MLE Agents Leverage Unlabeled Data?"* — [arXiv:2611.17323](https://arxiv.org/pdf/2611.17323v1) (`DOI: 10.48550/arXiv.2611.17323`)
 - **Dataset:** [IEEE-CIS Fraud Detection](https://www.kaggle.com/competitions/ieee-fraud-detection/data) provided by [Vesta Corporation](https://www.vesta.io/) and [IEEE Computational Intelligence Society](https://cis.ieee.org/) on Kaggle.
-- **Author:** Ani Partha — [GitHub](https://github.com/a-partha/agent-ssl) · [LinkedIn](https://www.linkedin.com/in/ani-partha/) · [Live Case Study](https://a-partha.github.io/agent-ssl)
+- **Author:** Ani Partha — [GitHub](https://github.com/a-partha/agent-ssl) · [LinkedIn](https://www.linkedin.com/in/ani-partha/) · [Use-Case](https://a-partha.github.io/agent-ssl/#daily-team-impact)
